@@ -48,5 +48,29 @@
     },
     "indicador" : "ROE",
     "sucessos" : 0
+  }, {
+    "tipo" : "CONTABIL",
+    "dados" : {
+      "codigo" : "CT0003",
+      "titulo" : "Carteira de crédito Itaú e Bradesco",
+      "descricao" : "s",
+      "instituicoes" : [ "C0010069", "C0010045" ],
+      "inicio" : 202403,
+      "fim" : 202506
+    },
+    "conta" : "CARTEIRA_CREDITO",
+    "sucessos" : 1
+  }, {
+    "tipo" : "INDICADOR",
+    "dados" : {
+      "codigo" : "IN0004",
+      "titulo" : "ROE Itaú e Bradesco",
+      "descricao" : "s",
+      "instituicoes" : [ "C0010069", "C0010045" ],
+      "inicio" : 202403,
+      "fim" : 202506
+    },
+    "indicador" : "ROE",
+    "sucessos" : 1
   } ]
 }
