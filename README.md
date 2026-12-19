@@ -29,7 +29,7 @@ O pom.xml permite importar o projeto como Maven na IDE. O comando acima utiliza 
 
 ## Dados e dependências
 
-- [Especificação e rastreabilidade](BankData-Explorer.md) e [origem das bases](ORIGEM_DADOS.md).
+- [Origem das bases](ORIGEM_DADOS.md).
 - [DuckDB JDBC 1.4.3.0](https://repo.maven.apache.org/maven2/org/duckdb/duckdb_jdbc/1.4.3.0/) e [Jackson 2.18.6](https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/) em lib. O arquivo lib/SHA256.txt registra os hashes das cópias locais.
 - Dados gerados durante o uso ficam em dados/consultas.json, dados/historico.txt e nos CSVs exportados, nomeados com código, título, data e hora da consulta (por exemplo dados/CT0002 - Lucro do BNDES - 17-12-2026 22h24m05s.csv). O catálogo é carregado ao iniciar e salvo após cadastro, exclusão e execução bem-sucedida. Aguarde a mensagem de confirmação antes de interromper o programa. Se a leitura falhar, a gravação é bloqueada para preservar o arquivo. O histórico registra as tentativas de execução de consultas cadastradas.
 - A tela e o CSV apresentam os indicadores percentuais em % (no CSV, com o sinal %, por exemplo 3,85%, para o Excel reconhecer o número como percentual). O CSV é gravado em UTF-8 com BOM, para o Excel exibir os acentos, e usa separador ponto e vírgula, vírgula decimal e vazio para ausências. Os saldos mantêm a escala de origem.
