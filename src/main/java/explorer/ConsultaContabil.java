@@ -35,11 +35,12 @@ public final class ConsultaContabil extends Consulta {
     @JsonCreator
     public ConsultaContabil(@JsonProperty("dados") Dados dados,
             @JsonProperty("conta") Variavel conta, @JsonProperty("sucessos") int sucessos) {
-        super(dados, sucessos);
+        super(dados, Categoria.valueOf(Objects.requireNonNull(conta).name()), sucessos);
         if (!getCodigo().startsWith("CT")) throw new IllegalArgumentException("Prefixo incompatível");
         this.conta = Objects.requireNonNull(conta);
     }
 
+    public Variavel getConta() { return conta; }
     @Override public String variavel() { return conta.name(); }
     @Override public String nomeVariavel() { return conta.nome; }
     @Override public String unidade() { return conta.resultado ? "R$ por trimestre" : "saldo original"; }

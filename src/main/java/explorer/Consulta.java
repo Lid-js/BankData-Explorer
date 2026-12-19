@@ -12,10 +12,13 @@ import java.util.*;
 @JsonAutoDetect(fieldVisibility=JsonAutoDetect.Visibility.ANY, getterVisibility=JsonAutoDetect.Visibility.NONE)
 public abstract class Consulta implements Validavel {
     private final Dados dados;
+    @JsonIgnore
+    private final Categoria categoria; // definida pela variável; não vai para o JSON
     private int sucessos;
 
-    protected Consulta(Dados dados, int sucessos) {
+    protected Consulta(Dados dados, Categoria categoria, int sucessos) {
         this.dados = Objects.requireNonNull(dados);
+        this.categoria = Objects.requireNonNull(categoria);
         if (!setSucessos(sucessos)) throw new IllegalArgumentException("Contador inválido");
     }
 
@@ -63,7 +66,7 @@ public abstract class Consulta implements Validavel {
         DOTAT,
         DepTAT
     }
-    public Categoria categoria() { return Categoria.valueOf(variavel()); }
+    public Categoria categoria() { return categoria; }
     public record Ponto(String id, String nome, int competencia, String codInst, BigDecimal valor) {}
 
     public static int indice(int periodo) {

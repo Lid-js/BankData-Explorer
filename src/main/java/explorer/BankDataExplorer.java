@@ -424,8 +424,11 @@ public final class BankDataExplorer {
         Consulta consulta = destaque.consulta();
         var dados = consulta.getDados();
         String tipo = switch (consulta) {
-            case ConsultaContabil c -> "Consulta contábil";
-            case ConsultaIndicador i -> "Consulta de indicador";
+            // o pattern matching testa o subtipo e já entrega a variável convertida
+            case ConsultaContabil c -> "Consulta contábil · conta " + c.getConta().name()
+                    + " · " + c.unidade();
+            case ConsultaIndicador i -> "Consulta de indicador · " + i.getIndicador().name()
+                    + " · em " + i.unidade();
             default -> "Consulta";
         };
         System.out.println("  Título         " + dados.titulo());

@@ -22,11 +22,12 @@ public final class ConsultaIndicador extends Consulta {
     @JsonCreator
     public ConsultaIndicador(@JsonProperty("dados") Dados dados,
             @JsonProperty("indicador") Variavel indicador, @JsonProperty("sucessos") int sucessos) {
-        super(dados, sucessos);
+        super(dados, Categoria.valueOf(Objects.requireNonNull(indicador).name()), sucessos);
         if (!getCodigo().startsWith("IN")) throw new IllegalArgumentException("Prefixo incompatível");
         this.indicador = Objects.requireNonNull(indicador);
     }
 
+    public Variavel getIndicador() { return indicador; }
     @Override public String variavel() { return indicador.name(); }
     @Override public String nomeVariavel() { return indicador.nome; }
     @Override public String unidade() { return indicador == Variavel.ALA ? "vezes" : "%"; }
