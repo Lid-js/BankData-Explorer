@@ -439,6 +439,37 @@ public final class BankDataExplorer {
         System.out.println("  Critério       " + destaque.motivo());
     }
 
+    // Mostra as últimas 5 linhas do histórico, lidas do arquivo.
+    private void mostrarHistorico() {
+        List<String> linhas;
+        try {
+            linhas = servico.lerHistorico(Path.of("dados/historico.txt"));
+        } catch (IOException e) {
+            System.out.println("Falha ao ler o histórico: " + e.getMessage());
+            return;
+        }
+        if (linhas.isEmpty()) {
+            System.out.println("\nNenhuma execução registrada ainda.");
+            return;
+        }
+        int inicio = Math.max(0, linhas.size() - 5);
+        System.out.printf("%n  ÚLTIMAS EXECUÇÕES (%d de %d no arquivo)%n", linhas.size() - inicio, linhas.size());
+        System.out.println("  Data e hora        Código  Situação");
+        for (String linha : linhas.subList(inicio, linhas.size())) {
+            String[] partes = linha.split(" \\| ", 4); // data | código | versão | situação
+            if (partes.length < 4) {
+                System.out.println("  " + linha);
+                continue;
+            }
+            String data = partes[0].length() >= 16
+                    ? partes[0].substring(8, 10) + "/" + partes[0].substring(5, 7) + "/"
+                      + partes[0].substring(0, 4) + " " + partes[0].substring(11, 16)
+                    : partes[0];
+            String situacao = partes[3].length() > 60 ? partes[3].substring(0, 57) + "..." : partes[3];
+            System.out.printf("  %-18s %-7s %s%n", data, partes[1], situacao);
+        }
+    }
+
     private void salvarCatalogo() {
         alterado = true;
         if (gravacaoBloqueada) {
@@ -631,9 +662,10 @@ public final class BankDataExplorer {
             case "2" -> "indicador";
             case "3" -> "gerenciar";
             case "4" -> "executar";
-            case "5" -> switch (submenu("ANALISAR CATÁLOGO", "  1  Filtrar consultas\n  2  Resumo e destaque")) {
+            case "5" -> switch (submenu("ANALISAR CATÁLOGO", "  1  Filtrar consultas\n  2  Resumo e destaque\n  3  Histórico de execuções")) {
                 case "1" -> "filtrar";
                 case "2" -> "resumo";
+                case "3" -> "historico";
                 case "0" -> "voltar";
                 default -> "";
             };
@@ -689,6 +721,10 @@ public final class BankDataExplorer {
                     case "resumo" -> {
                         mostrarResumo();
                         if (catalogo.resumo().total() > 0) destaque();
+                        pausar();
+                    }
+                    case "historico" -> {
+                        mostrarHistorico();
                         pausar();
                     }
                     case "salvar" -> salvarCatalogo();

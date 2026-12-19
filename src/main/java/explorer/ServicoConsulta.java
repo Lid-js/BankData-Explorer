@@ -121,4 +121,10 @@ public final class ServicoConsulta {
                 status.replace('\n',' ').replace('\r',' ')));
         }
     }
+
+    // Lê de volta todas as linhas gravadas por registrar.
+    public List<String> lerHistorico(Path arquivo) throws IOException {
+        if (Files.notExists(arquivo)) return List.of();
+        return Files.readAllLines(arquivo);
+    }
 }

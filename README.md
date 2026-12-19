@@ -49,7 +49,7 @@ Use a opção 7. Informe o nome do banco e cole os ROEs trimestrais em %, do mai
 
 ## Excluir uma consulta
 
-Carregue o catálogo salvo com 6 → 2 se necessário. Use 3, informe o número da lista ou o código, confira os dados e confirme com s. A exclusão confirmada é salva automaticamente. Use 5 → 1 para filtrar ou 5 → 2 para consultar o resumo com a consulta mais utilizada.
+Carregue o catálogo salvo com 6 → 2 se necessário. Use 3, informe o número da lista ou o código, confira os dados e confirme com s. A exclusão confirmada é salva automaticamente. Use 5 → 1 para filtrar, 5 → 2 para consultar o resumo com a consulta mais utilizada ou 5 → 3 para ver as últimas execuções, lidas de dados/historico.txt.
 
 ## Tipos de consolidado e testes do AT
 
