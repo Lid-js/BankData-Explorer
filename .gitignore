@@ -1,0 +1,20 @@
+# Compilados (o executar.cmd gera de novo)
+target/
+
+# Configuração pessoal do IntelliJ
+.idea/
+*.iml
+
+# Arquivos gerados ao usar o programa
+dados/*.csv
+dados/historico.txt
+dados/demonstracao-at.json
+dados/*.tmp
+
+# Rascunhos e modelos do relatório
+Relatorio Tecnico AT*.docx
+~$*
+
+# Sistema
+Thumbs.db
+.DS_Store
